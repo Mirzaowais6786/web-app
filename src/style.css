@@ -2,8 +2,11 @@
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: #0f172a;
-  background: #f8fafc;
+  color: #433422;
+  background:
+    radial-gradient(circle at 15% 10%, #f5ead9 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, #ead9c0 0%, transparent 35%),
+    linear-gradient(180deg, #f7efe4 0%, #efe2d0 45%, #e4d2ba 100%);
 }
 
 * {
@@ -27,18 +30,39 @@ body {
 
 .hero,
 .card,
-.form-wrap {
-  background: #ffffff;
+.form-wrap,
+.address-card {
+  background: linear-gradient(145deg, rgba(255, 250, 241, 0.95), rgba(246, 232, 209, 0.95));
   border-radius: 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(169, 131, 91, 0.28);
   padding: 1.25rem;
+  box-shadow: 0 12px 24px rgba(93, 63, 34, 0.15);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(120deg, rgba(191, 147, 93, 0.2), rgba(255, 245, 226, 0.75)),
+    linear-gradient(150deg, rgba(255, 252, 245, 0.96), rgba(243, 226, 200, 0.95));
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -120px;
+  top: -120px;
+  border-radius: 999px;
+  background: rgba(191, 147, 93, 0.2);
 }
 
 .eyebrow {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #334155;
+  color: #8a643d;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -54,11 +78,16 @@ h2 {
   font-size: 1.2rem;
 }
 
+h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
 .lead,
 .form-intro,
 .card p {
   margin: 0;
-  color: #334155;
+  color: #5f4a35;
 }
 
 .details-grid {
@@ -67,10 +96,72 @@ h2 {
   gap: 1rem;
 }
 
+.address-card {
+  border-left: 6px solid #b08960;
+}
+
+.address-card p {
+  margin: 0;
+  font-weight: 600;
+  color: #4b3724;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-item {
+  background: linear-gradient(145deg, rgba(255, 250, 242, 0.95), rgba(243, 228, 204, 0.95));
+  border-radius: 16px;
+  border: 1px solid rgba(169, 131, 91, 0.25);
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-copy {
+  padding: 0.85rem 0.95rem 1rem;
+}
+
+.gallery-copy p {
+  margin: 0;
+  color: #5f4a35;
+  font-size: 0.95rem;
+}
+
 form {
   margin-top: 1rem;
   display: grid;
   gap: 0.7rem;
+}
+
+.phone-wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  border: 1px solid rgba(169, 131, 91, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 248, 237, 0.9);
+  overflow: hidden;
+}
+
+.phone-prefix {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  background: rgba(176, 137, 96, 0.22);
+  border-right: 1px solid rgba(169, 131, 91, 0.35);
+  color: #5f4328;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 label {
@@ -84,29 +175,48 @@ button {
 }
 
 input {
-  border: 1px solid #cbd5e1;
+  border: 1px solid rgba(169, 131, 91, 0.35);
   border-radius: 10px;
   padding: 0.65rem 0.75rem;
+  background: rgba(255, 248, 237, 0.95);
+  color: #3d2c1d;
+}
+
+.phone-wrap input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 input:focus {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #b08960;
   outline-offset: 1px;
-  border-color: #3b82f6;
+  border-color: #b08960;
+}
+
+.phone-wrap:focus-within {
+  outline: 2px solid #b08960;
+  outline-offset: 1px;
+  border-color: #b08960;
+}
+
+.phone-wrap input:focus {
+  outline: none;
+  border-color: transparent;
 }
 
 button {
   border: 0;
   border-radius: 10px;
   padding: 0.7rem 0.9rem;
-  background: #1d4ed8;
-  color: #ffffff;
+  background: linear-gradient(120deg, #8a643d, #b08960);
+  color: #fffdf9;
   font-weight: 700;
   cursor: pointer;
 }
 
 button:hover {
-  background: #1e40af;
+  filter: brightness(1.08);
 }
 
 .status {
@@ -115,9 +225,23 @@ button:hover {
 }
 
 .status.success {
-  color: #166534;
+  color: #2f6b3e;
 }
 
 .status.error {
-  color: #b91c1c;
+  color: #a5422c;
+}
+
+@media (max-width: 640px) {
+  #app {
+    width: min(980px, 100% - 1rem);
+    margin: 1rem auto;
+  }
+
+  .hero,
+  .card,
+  .form-wrap,
+  .address-card {
+    padding: 1rem;
+  }
 }
